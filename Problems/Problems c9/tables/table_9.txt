@@ -1,0 +1,10 @@
+9 with 1 = 9
+9 with 2 = 18
+9 with 3 = 27
+9 with 4 = 36
+9 with 5 = 45
+9 with 6 = 54
+9 with 7 = 63
+9 with 8 = 72
+9 with 9 = 81
+9 with 10 = 90

@@ -1,0 +1,10 @@
+2 with 1 = 2
+2 with 2 = 4
+2 with 3 = 6
+2 with 4 = 8
+2 with 5 = 10
+2 with 6 = 12
+2 with 7 = 14
+2 with 8 = 16
+2 with 9 = 18
+2 with 10 = 20

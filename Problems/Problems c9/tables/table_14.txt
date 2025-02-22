@@ -1,0 +1,10 @@
+14 with 1 = 14
+14 with 2 = 28
+14 with 3 = 42
+14 with 4 = 56
+14 with 5 = 70
+14 with 6 = 84
+14 with 7 = 98
+14 with 8 = 112
+14 with 9 = 126
+14 with 10 = 140

@@ -1,0 +1,10 @@
+20 with 1 = 20
+20 with 2 = 40
+20 with 3 = 60
+20 with 4 = 80
+20 with 5 = 100
+20 with 6 = 120
+20 with 7 = 140
+20 with 8 = 160
+20 with 9 = 180
+20 with 10 = 200
