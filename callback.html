@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok OAuth Callback — Zaingik</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 60px auto; padding: 0 20px; background: #0f172a; color: #f1f5f9; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 32px; }
+    h1 { margin-top: 0; color: #38bdf8; }
+    code { display: block; background: #0f172a; padding: 14px; border-radius: 8px; word-break: break-all; margin: 14px 0; color: #34d399; font-size: 0.95rem; }
+    button { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    .status { color: #94a3b8; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TikTok Authorization Received</h1>
+    <p id="msg">Processing authorization callback...</p>
+    <code id="codeBox">Waiting for code parameter...</code>
+    <button id="copyBtn" onclick="copyCode()" style="display:none;">Copy Authorization Code</button>
+    <p class="status" id="localStatus"></p>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    const err = params.get("error") || params.get("error_description");
+    const codeBox = document.getElementById("codeBox");
+    const msg = document.getElementById("msg");
+    const localStatus = document.getElementById("localStatus");
+    const copyBtn = document.getElementById("copyBtn");
+
+    if (err) {
+      msg.textContent = "TikTok returned an authorization error:";
+      codeBox.textContent = err;
+    } else if (code) {
+      msg.textContent = "Authorization code captured successfully:";
+      codeBox.textContent = code;
+      copyBtn.style.display = "inline-block";
+      localStatus.textContent = "Forwarding automatically to local listener (http://127.0.0.1:8081/callback)...";
+      const target = "http://127.0.0.1:8081/callback?code=" + encodeURIComponent(code) + (state ? "&state=" + encodeURIComponent(state) : "");
+      fetch(target, { mode: "no-cors" }).then(() => {
+        localStatus.textContent = "Forwarded to local port 8081! You can also copy the code above if needed.";
+      }).catch(() => {
+        localStatus.textContent = "Local listener on 8081 not active yet — click 'Copy Authorization Code' above and paste it in Antigravity.";
+      });
+    } else {
+      msg.textContent = "Callback endpoint active. Ready for TikTok OAuth redirect.";
+      codeBox.textContent = window.location.href;
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(code || "").then(() => {
+        copyBtn.textContent = "Copied!";
+      });
+    }
+  </script>
+</body>
+</html>
